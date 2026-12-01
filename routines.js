@@ -29,9 +29,24 @@ export const ROUTINES = {
     { name: "Elevación de piernas", target: "2 × 10-15", type: "reps", bodyweight: true,
       tip: "Sin balanceo. Sube las piernas con el abdomen y baja lento." },
   ],
+  // C: en casa o de viaje, sin gimnasio (solo peso corporal y una mochila)
+  C: [
+    { name: "Flexiones", target: "3 × 8-15", type: "reps", bodyweight: true,
+      tip: "Cuerpo recto como en plancha. Baja el pecho casi al suelo con los codos a ~45°." },
+    { name: "Sentadilla", target: "3 × 15-20", type: "reps", bodyweight: true,
+      tip: "Pies a la anchura de los hombros. Baja como si te sentaras, talones apoyados." },
+    { name: "Remo con mochila", target: "3 × 10-15", type: "reps",
+      tip: "Mochila cargada con libros o botellas. Inclínate con la espalda recta y tira hacia la cadera." },
+    { name: "Zancadas", target: "3 × 10 por pierna", type: "reps", bodyweight: true,
+      tip: "Paso largo, baja la rodilla de atrás casi al suelo. Torso recto." },
+    { name: "Puente de glúteo", target: "2 × 12-15", type: "reps", bodyweight: true,
+      tip: "Tumbado boca arriba, empuja con los talones y aprieta glúteos 1 s arriba." },
+    { name: "Plancha", target: "2 × 30-45 s", type: "time",
+      tip: "Codos bajo los hombros. Aprieta abdomen y glúteos y respira." },
+  ],
 };
 
-export const KIND_LABEL = { A: "Rutina A", B: "Rutina B", Futbol: "Fútbol", Cardio: "Cardio", Clase: "Clase", Otro: "Otro" };
+export const KIND_LABEL = { A: "Rutina A", B: "Rutina B", C: "Rutina C (casa)", Futbol: "Fútbol", Cardio: "Cardio", Clase: "Clase", Otro: "Otro" };
 
 // Músculos trabajados por ejercicio (peso relativo)
 export const MUSCLES = {
@@ -50,6 +65,11 @@ export const MUSCLES = {
   "Sentadilla búlgara": { cuadriceps: 1, gluteos: 0.8 },
   "Elevaciones laterales": { hombros: 1 },
   "Curl martillo": { biceps: 1 },
+  "Flexiones": { pecho: 1, triceps: 0.6, hombros: 0.4, core: 0.3 },
+  "Sentadilla": { cuadriceps: 1, gluteos: 0.7 },
+  "Remo con mochila": { espalda: 1, biceps: 0.5 },
+  "Zancadas": { cuadriceps: 1, gluteos: 0.8, isquios: 0.3 },
+  "Puente de glúteo": { gluteos: 1, isquios: 0.5 },
 };
 export const KIND_MUSCLES = { Futbol: { cuadriceps: 3, isquios: 2, gemelos: 3, gluteos: 2 }, Cardio: { cuadriceps: 1.5, gemelos: 1.5 },
   Clase: { cuadriceps: 2, gluteos: 2.5, core: 2.5, isquios: 1.5, hombros: 1.5, espalda: 1.5, pecho: 1, biceps: 1, triceps: 1, gemelos: 1 } };
@@ -106,4 +126,24 @@ export const DETAILS = {
     steps: ["Colgado de la barra o apoyado en la silla de abdominales, con la espalda pegada.", "Sube las piernas (rectas o dobladas) hasta la altura de la cadera.", "Al final, enrolla un poco la pelvis hacia arriba.", "Baja despacio sin balancearte."],
     errors: ["Usar el impulso.", "Arquear la zona lumbar al bajar.", "Bajar de golpe."],
     breath: "Suelta el aire al subir y cógelo al bajar." },
+  "Flexiones": { rest: 75, tempo: "2-0-1",
+    steps: ["Manos en el suelo algo más abiertas que los hombros, cuerpo recto de cabeza a talones.", "Baja el pecho hacia el suelo con los codos a unos 45° del cuerpo.", "Baja hasta casi tocar el suelo con el pecho.", "Empuja hasta estirar los brazos sin perder la línea del cuerpo."],
+    errors: ["Hundir la cadera o subir el culo.", "Abrir los codos en cruz.", "Hacer solo medio recorrido."],
+    breath: "Coge aire al bajar y suéltalo al empujar. Si no llegas a 8, apoya las rodillas o las manos en una mesa." },
+  "Sentadilla": { rest: 60, tempo: "2-0-1",
+    steps: ["De pie, pies a la anchura de los hombros con las puntas un poco abiertas.", "Lleva la cadera atrás y abajo como si te sentaras en una silla.", "Baja hasta que los muslos queden paralelos al suelo o un poco más.", "Sube empujando con todo el pie y aprieta los glúteos arriba."],
+    errors: ["Levantar los talones.", "Rodillas que se van hacia dentro.", "Inclinar demasiado el pecho hacia delante."],
+    breath: "Coge aire al bajar y suéltalo al subir. Si se queda corto, haz las 3 últimas lentas (3 s de bajada)." },
+  "Remo con mochila": { rest: 75, tempo: "2-1-1",
+    steps: ["Llena una mochila con libros o botellas de agua y agárrala por las asas.", "Pies a la anchura de la cadera, rodillas algo flexionadas e inclínate unos 45° con la espalda recta.", "Tira de la mochila hacia la cadera llevando los codos atrás y juntando las escápulas.", "Baja despacio hasta estirar los brazos."],
+    errors: ["Redondear la espalda.", "Dar tirones con el cuerpo.", "Encoger los hombros."],
+    breath: "Suelta el aire al tirar y cógelo al bajar. Anota el peso aproximado de la mochila." },
+  "Zancadas": { rest: 75, tempo: "2-0-1",
+    steps: ["De pie, da un paso largo hacia delante.", "Baja hasta que la rodilla de atrás casi toque el suelo y la de delante quede a 90°.", "Empuja con el talón de delante para volver arriba.", "Alterna piernas; cuenta las repeticiones por pierna."],
+    errors: ["Que la rodilla de delante se vaya hacia dentro.", "Paso demasiado corto (la rodilla pasa mucho la punta del pie).", "Inclinar el torso hacia delante."],
+    breath: "Coge aire al bajar y suéltalo al subir." },
+  "Puente de glúteo": { rest: 60, tempo: "1-1-1",
+    steps: ["Túmbate boca arriba con las rodillas dobladas y los pies apoyados cerca del culo.", "Brazos a los lados, palmas en el suelo.", "Empuja con los talones y sube la cadera hasta alinear rodillas, cadera y hombros.", "Aprieta los glúteos 1 segundo arriba y baja despacio."],
+    errors: ["Arquear la zona lumbar en vez de usar el glúteo.", "Empujar con las puntas de los pies.", "Bajar de golpe."],
+    breath: "Suelta el aire al subir y cógelo al bajar. Si es fácil, hazlo a una pierna." },
 };

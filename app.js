@@ -1,5 +1,5 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-import { ROUTINES, KIND_LABEL, MUSCLES, KIND_MUSCLES, MUSCLE_LABEL, DETAILS } from "./routines.js?v=17";
+import { ROUTINES, KIND_LABEL, MUSCLES, KIND_MUSCLES, MUSCLE_LABEL, DETAILS } from "./routines.js?v=18";
 
 const SUPABASE_URL = "https://zxgmtfqgctbwnhykuzyd.supabase.co";
 const SUPABASE_KEY = "sb_publishable_WRU0kZGeWv5Yyr6nvidb8Q_fDujckjs"; // clave pública; los datos están protegidos por RLS
@@ -20,7 +20,7 @@ const GOAL_DEFAULTS = { kcal: 2300, protein: 140, event_name: "Vietnam", event_d
   target_weight: null, target_waist: null, weekly_sessions: 3, sex: "hombre", training_style: "rutina" };
 
 let user = null;
-const isSession = (k) => k === "A" || k === "B" || k === "Clase";
+const isSession = (k) => k === "A" || k === "B" || k === "C" || k === "Clase";
 const classes = () => goals.training_style === "clases";
 let goals = { ...GOAL_DEFAULTS };
 let currentKind = null;
@@ -424,9 +424,10 @@ async function loadHistory() {
 
 // ---------- Entrenos ----------
 function renderKindSeg() {
-  const kinds = classes() ? ["Clase", "A", "B", "Cardio"] : goals.training_style === "mixto" ? ["A", "B", "Clase", "Cardio"] : ["A", "B", "Futbol", "Cardio"];
-  if (goals.sport_name && !kinds.includes("Futbol") ) kinds[3] = "Futbol";
-  $("kindSeg").innerHTML = kinds.map((k) => `<button data-kind="${k}">${k === "Futbol" && goals.sport_name ? esc(goals.sport_name) : KIND_LABEL[k]}</button>`).join("");
+  const kinds = classes() ? ["Clase", "A", "B", "C", "Cardio"] : goals.training_style === "mixto" ? ["A", "B", "C", "Clase", "Cardio"] : ["A", "B", "C", "Futbol", "Cardio"];
+  if (goals.sport_name && !kinds.includes("Futbol")) kinds[kinds.indexOf("Cardio")] = "Futbol";
+  const segLabel = (k) => k === "Futbol" && goals.sport_name ? esc(goals.sport_name) : k === "C" ? "En casa" : KIND_LABEL[k];
+  $("kindSeg").innerHTML = kinds.map((k) => `<button data-kind="${k}">${segLabel(k)}</button>`).join("");
   document.querySelectorAll("#kindSeg button").forEach((b) => b.addEventListener("click", () => { currentKind = b.dataset.kind; extraExercises = []; loadEntrenos(); }));
 }
 

@@ -353,3 +353,6 @@ input:focus, select:focus, textarea:focus { border-color: var(--blue); backgroun
 .finish-card { gap: 12px; }
 .summary-panel { display: flex; flex-direction: column; gap: 12px; align-items: stretch; text-align: left; }
 .summary-panel .ob-avatar { align-self: flex-start; }
+
+#kindSeg { grid-template-columns: repeat(5, 1fr); }
+#kindSeg button { font-size: 12px; padding: 9px 2px; }
